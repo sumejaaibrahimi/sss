@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    "
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js"></script>
+  </head>
+  <body>
+    <script>
+      const app = new PIXI.Application({
+        width: 1500,
+        height: 800,
+        backgroundColor: 0x1099bb,
+      });
+      document.body.appendChild(app.view);
+
+      const background = PIXI.Sprite.from("assets/background.jpg");
+      background.width = app.screen.width;
+      background.height = app.screen.height;
+      app.stage.addChild(background);
+
+      const character = PIXI.Sprite.from("assets/character.png");
+      character.x = 100;
+      character.y = 400;
+      character.anchor.set(0.5);
+      app.stage.addChild(character);
+
+          const item = PIXI.Sprite.from("assets/item.png");
+      character.x = 200;
+      character.y = 400;
+      character.anchor.set(0.5);
+      app.stage.addChild(item);
+
+      const moveSound = new Howl({
+        scr: ["assets/jump-sound.mp3"],
+        volume: 0.5,
+        loop: false,
+      });
+
+      function moveCharacter(dx, dy) {
+        character.x += dx;
+        character.y += dy;
+
+        moveSound.play();
+      }
+
+      window.addEventListener("keydown", function (event) {
+        const step = 10;
+
+        if (event.key === "ArrowUp") {
+          moveCharacter(0, -step);
+        }
+
+        if (event.key === "ArrowDown") {
+          moveCharacter(0, step);
+        }
+
+        if (event.key === "ArrowLeft") {
+          moveCharacter(-step, 0);
+        }
+
+        if (event.key === "ArrowRight") {
+          moveCharacter(step, 0);
+        }
+      });
+      
+
+      window.addEventListener("resize", resizeCanvas);
+      
+    </script>
+  </body>
+</html>

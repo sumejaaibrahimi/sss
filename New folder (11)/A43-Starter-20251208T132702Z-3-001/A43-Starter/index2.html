@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loja me Asete - Kliko dhe Fitoni</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js"></script>
+
+    <script>
+      // Krijo aplikacionin PixiJS
+      const app = new PIXI.Application({
+        width: window.innerWidth, // Gjerësia dinamike që mbulon ekranin
+        height: window.innerHeight, // Lartësia dinamike që mbulon ekranin
+        backgroundColor: 0x1099bb, // Ngjyra e background-it
+      });
+      document.body.appendChild(app.view);
+
+      // Funksioni për përditësimin e madhësisë të kanvasit
+      function resizeCanvas() {
+        app.renderer.resize(window.innerWidth, window.innerHeight);
+      }
+
+      // Shtoni background-in dhe bëje të shtrihet në të gjithë ekranin
+      const background = PIXI.Sprite.from("assets/background.jpg");
+      background.width = app.screen.width; // Përshtat gjerësinë
+      background.height = app.screen.height; // Përshtat lartësinë
+      app.stage.addChild(background); // Shto background-in në skenë
+
+      // Shtoni karakterin
+      const character = PIXI.Sprite.from("assets/character.png");
+      character.x = 100; // Pozicioni horizontal
+      character.y = 400; // Pozicioni vertical
+      character.anchor.set(0.5); // Qendro në qendër të imazhit
+      app.stage.addChild(character); // Shto në skenë
+
+      // Lëviz karakterin me miun
+      app.stage.interactive = true;
+      app.stage.on("pointermove", (event) => {
+        const mousePosition = event.data.global; // Pozita e miut
+        character.x = mousePosition.x; // Vendos karakterin në pozicionin horizontal të miut
+        character.y = mousePosition.y; // Vendos karakterin në pozicionin vertikal të miut
+      });
+
+      // Shtoni një objekt (item)
+      const item = PIXI.Sprite.from("assets/item.png"); // Përdorni imazhin e item
+      item.x = Math.random() * (app.screen.width - 50); // Pozita rastësore
+      item.y = Math.random() * (app.screen.height - 50);
+      item.anchor.set(0.5); // Qendro në qendër të imazhit
+      app.stage.addChild(item);
+
+      // Shtoni një tingull
+      const sound = new Howl({
+        src: ["assets/jump-sound.mp3"], // Përdorim tingullin (mund të jetë .mp3 ose format tjetër)
+        volume: 0.5, // Kontrollo volumën
+        onload: function () {
+          // Sigurohu që tingulli është ngarkuar para se të luhet
+          console.log("Sound loaded successfully");
+        },
+        onloaderror: function () {
+          console.log("Error loading sound");
+        },
+      });
+
+      // Funksioni për të kontrolluar kur karakteri prek item
+      function checkCollision() {
+        const boundsCharacter = character.getBounds();
+        const boundsItem = item.getBounds();
+
+        // Kontrollo nëse ka përputhje (thjeshtë kontrollon kutitë e kufijve)
+        if (
+          boundsCharacter.x < boundsItem.x + boundsItem.width &&
+          boundsCharacter.x + boundsCharacter.width > boundsItem.x &&
+          boundsCharacter.y < boundsItem.y + boundsItem.height &&
+          boundsCharacter.y + boundsCharacter.height > boundsItem.y
+        ) {
+          // Kur ka përputhje (karakteri prek item)
+          sound.play(); // Luaj tingullin
+
+          // Zhduke item dhe vendos një të ri në pozita të rastësishme
+          item.x = Math.random() * (app.screen.width - 50);
+          item.y = Math.random() * (app.screen.height - 50);
+        }
+      }
+      // Verifikimi i kolizionit çdo kornizë
+      app.ticker.add(() => {
+        checkCollision();
+      });
+      // Përshtat kanvasin kur dritarja ndryshon
+
+      window.addEventListener("resize", resizeCanvas);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #a3b0ba, #a3b0ba);
+  color: #0b0052;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+h1 {
+  color: #650303;
+  margin-bottom: 30px;
+  font-size: 2em;
+}
+#movies {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.movies {
+  background: rgb(91, 83, 83);
+  border-radius: 15px;
+  padding: 20px;
+  width: 200px;
+  box-shadow: 0 4px 8px rgb(0, 0, 0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.movies:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgb(0, 0, 0);
+}
+.movies-name {
+  font-weight: bold;
+  font-size: 1.3em;
+  color: #540808;
+  margin-bottom: 10px;
+}
+.country {
+  color: #555;
+  font-size: 1em;
+}
+.img{
+    width: 200px;
+    height: 100px;
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.3/pixi.min.js"></script>
+</head>
+<body>
+    <script>
+        //Krijimi i aplikacionit PixiJS
+        const app = new PIXI.Application({width: 800, height: 600,});
+
+        //Shto canvas-in në dokumentin HTML
+        document.body.appendChild(app.view);
+
+        //Cila po mendoni qe do te jete forma qe do te dale
+        const graphics = new PIXI.Graphics();
+        graphics.beginFill(0xFF0000);
+        graphics.drawRect(200, 150, 400, 300);
+        graphics.endFill();
+
+        //Shto grafikën në skenën e aplikacionit
+        app.stage.addChild(graphics);
+
+        //Circle 
+        const circle = new PIXI.Graphics();
+        circle.beginFill(0x00FF00);
+        circle.drawCircle(400, 300, 100);
+        circle.endFill();
+        app.stage.addChild(circle);
+
+        //Ellipse 
+        const ellipse = new PIXI.Graphics();
+        ellipse.beginFill(0x0000FF);
+        ellipse.drawEllipse(400, 150, 300, 50);
+        ellipse.endFill();
+        app.stage.addChild(ellipse);
+
+        //Line
+        const line = new PIXI.Graphics();
+        line.lineStyle(5, 0xFFFF00, 1);
+        line.moveTo(100, 100);
+        line.lineTo(700, 100);
+        app.stage.addChild(line);
+
+        //Polygon
+        const polygon = new PIXI.Graphics();
+        polygon.beginFill(0xFF00FF);
+        polygon.drawPolygon([
+            400, 100,
+         500, 400,
+          300, 400]);
+        polygon.endFill();
+        app.stage.addChild(polygon);
+
+      const style = new PIXI.TextStyle({
+        fill: "#FFFFF",
+        fontSize: 36,
+        fontFamily: "Arial",
+      });
+      const text = new PIXI.Text("Hello PixiJS", style);
+      text.x = 50;
+      text.y = 50;
+      app.stage.addChild(text);
+
+        </script>
+</body>
+</html>

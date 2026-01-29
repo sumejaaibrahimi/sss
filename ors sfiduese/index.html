@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calculator">
+      <h2>Mini Calculator me Modules</h2>
+
+      <input type="number" id="num1" placeholder="Numri 1" />
+      <input type="number" id="num2" placeholder="Numri 2" />
+       <input type="number" id="num3" placeholder="Numri 3" />
+
+      <div class="buttons">
+        <button id="addBtn">Add</button>
+        <button id="subtractBtn">Subtract</button>
+        <button id="multiplyBtn">Multiply</button>
+        <button id="squareBtn">Square (num1)</button>
+        <button id="divisionBtn">Division</button>
+      </div>
+
+      <p id="result">Rezultati do te shfaqet ketu:</p>
+    </div>
+
+    <script type="module">
+      import { add, multiply, subtract, square , division , } from "./app.js";
+
+      const num1 = document.getElementById("num1");
+      const num2 = document.getElementById("num2");
+      const num3 = document.getElementById("num3");
+      const result = document.getElementById("result");
+
+      document.getElementById("addBtn").addEventListener("click", () => {
+        result.textContent = `Rezultati: ${add(
+          Number(num1.value),
+          Number(num2.value),
+          Number(num3.value)
+        )}`;
+      });
+
+      document.getElementById("subtractBtn").addEventListener("click", () => {
+        result.textContent = `Rezultati: ${subtract(
+          Number(num1.value),
+          Number(num2.value),
+          Number(num3.value)
+        
+        )}`;
+      });
+
+      document.getElementById("squareBtn").addEventListener("click", () => {
+        result.textContent = `Rezultati: ${square(Number(num1.value))}`;
+    
+      });
+
+      document.getElementById("multiplyBtn").addEventListener("click", () => {
+        result.textContent = `Rezultati: ${multiply(
+          Number(num1.value),
+            Number(num2.value),
+           Number(num3.value)
+          
+        )}`;
+      });
+         document.getElementById("divisionBtn").addEventListener("click", () => {
+        result.textContent = `Rezultati: ${division(
+          Number(num1.value),
+            Number(num2.value),
+            Number(num3.value)
+        )}`;
+      });
+
+    </script>
+  </body>
+</html>

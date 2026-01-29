@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixi Game</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js"></script>
+  </head>
+  <body>
+    <script>
+      const app = new PIXI.Application({
+        width: 800,
+        height: 600,
+        backgroundColor: 0x1099bb,
+      });
+      document.body.appendChild(app.view);
+
+      // Backgroundi
+      const background = PIXI.Sprite.from("assets/background.jpg");
+      background.width = app.screen.width;
+      background.height = app.screen.height;
+      app.stage.addChild(background);
+
+      // Karakteri
+      const character = PIXI.Sprite.from("assets/character.png");
+      character.x = 100;
+      character.y = 400;
+      character.anchor.set(0.5);
+      app.stage.addChild(character);
+
+      const moveSound = new Howl({
+        src: ["assets/jump-sound.mp3"],
+        volume: 0.5,
+        loop: false,
+      });
+
+      function moveCharacter(dx, dy) {
+        character.x += dx;
+        character.y += dy;
+        moveSound.play();
+      }
+
+      window.addEventListener("keydown", function (event) {
+        const step = 10;
+
+        if (event.key === "ArrowUp") moveCharacter(0, -step);
+        if (event.key === "ArrowDown") moveCharacter(0, step);
+        if (event.key === "ArrowLeft") moveCharacter(-step, 0);
+        if (event.key === "ArrowRight") moveCharacter(step, 0);
+      });
+
+      const item = PIXI.Sprite.from("assets/item.png");
+      item.x = Math.random() * (app.screen.width - 50);
+      item.y = Math.random() * (app.screen.height - 50);
+      item.anchor.set(0.5);
+      app.stage.addChild(item);
+
+      function checkCollision() {
+        const c = character.getBounds();
+        const i = item.getBounds();
+
+        if (
+          c.x < i.x + i.width &&
+          c.x + c.width > i.x &&
+          c.y < i.y + i.height &&
+          c.y + c.height > i.y
+        ) {
+          moveSound.play();
+
+          item.x = Math.random() * (app.screen.width - 50);
+          item.y = Math.random() * (app.screen.height - 50);
+        }
+      }
+
+      app.ticker.add(() => {
+        checkCollision();
+      });
+
+      function resizeCanvas() {
+        app.renderer.resize(window.innerWidth, window.innerHeight);
+        background.width = app.screen.width;
+        background.height = app.screen.height;
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+    </script>
+  </body>
+</html>

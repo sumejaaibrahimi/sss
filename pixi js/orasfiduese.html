@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.3/pixi.min.js"></script>
+</head>
+<body>
+    <script>
+        //Krijimi i aplikacionit PixiJS
+        const app = new PIXI.Application({width: 1000, height: 1000,});
+
+        //Shto canvas-in në dokumentin HTML
+        document.body.appendChild(app.view);
+
+        //Cila po mendoni qe do te jete forma qe do te dale
+        const graphics = new PIXI.Graphics();
+        graphics.beginFill();
+        graphics.drawRect(200, 150, 400, 300);
+        graphics.endFill();
+
+        //Shto grafikën në skenën e aplikacionit
+        app.stage.addChild(graphics);
+
+        //Circle 
+        const circle = new PIXI.Graphics();
+        circle.beginFill(0xFFFF00);
+        circle.drawCircle(400, 350, 300);
+        circle.endFill();
+        app.stage.addChild(circle);
+        
+        
+       //syte
+       const syte = new PIXI.Graphics();
+        syte.beginFill(0x000000);
+        syte.drawCircle(300, 220, 30);
+         syte.drawCircle(500, 220, 30);
+          syte.endFill();
+          app.stage.addChild(syte);
+
+          //goja
+          const goja = new PIXI.Graphics();
+          goja.lineStyle(7, 0x000000)
+          goja.arc(400, 350, 150, Math.PI * 0.15, Math.PI* 0.85 );
+           goja.endFill();
+          app.stage.addChild(goja);
+
+
+          const style = new PIXI.TextStyle({
+        fill: "#ffffff",
+        fontSize: 40,
+        fontFamily: "Arial",
+      });
+        
+          
+      const text = new PIXI.Text("Smile!", style);
+      text.x = 750;
+      text.y = 300;
+      app.stage.addChild(text);
+
+        
+        
+       
+       
+
+
+      
+    
+        </script>
+</body>
+</html>

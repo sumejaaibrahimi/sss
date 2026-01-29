@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+       <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js"></script>
+    <script>
+        class Snake {
+    constructor(app) {
+        this.app = app;
+        this.body = [{x: 200, y: 200}, {x: 190, y: 200}, {x: 180, y: 200}]; // Fillimi i trupit të gjarprit
+        this.direction = 'RIGHT'; // Drejtimi fillestar
+        this.speed = 2; // Shpejtësia fillestare
+        this.baseSpeed = 1; // Shpejtësia bazë
+        this.speedIncrease = 1; // Rritja e shpejtësisë pas çdo ngrënje
+        this.moveCounter = 0; // Llogaritës për lëvizjet
+    }
+
+    // Funksioni për të lëvizur gjarprin
+    move(moveCounter) {
+        // Shpejtësia nuk duhet të rritet në çdo lëvizje, vetëm kur ha ushqimin
+        if (moveCounter % Math.floor(this.speed) !== 0) return; // Sigurohemi që lëvizja të ndodhë pas një numri të caktuar hapash
+
+        let newHead;
+        switch (this.direction) {
+            case 'UP':
+                newHead = {x: this.body[0].x, y: this.body[0].y - 10};
+                break;
+            case 'DOWN':
+                newHead = {x: this.body[0].x, y: this.body[0].y + 10};
+                break;
+            case 'LEFT':
+                newHead = {x: this.body[0].x - 10, y: this.body[0].y};
+                break;
+            case 'RIGHT':
+                newHead = {x: this.body[0].x + 10, y: this.body[0].y};
+                break;
+        }
+        this.body.unshift(newHead); // Shton kokën e re të gjarprit
+        this.body.pop(); // Heq pjesën e fundit të trupit
+    }
+
+    // Funksioni që kontrollon nëse gjarpri ham ushqiin dhe rrit shpejtësinë
+    checkFoodCollision(food) {
+        if (this.body[0].x === food.x && this.body[0].y === food.y) {
+            let tail = {...this.body[this.body.length - 1]};
+            this.body.push(tail); // Rrit gjatësi e gjarprit
+            this.speed = this.baseSpeed + (this.body.length * this.speedIncrease); // Rrit shpejtësinë proporcionalisht me gjatësi e trupit
+            food.randomizePosition(); // Vendos ushqimin në një pozicion të ri
+        }
+    }
+
+    // Funksioni që kontrollon kolizionet me muret
+    checkCollisionWall() {
+        let head = this.body[0];
+        if (head.x < 0 || head.x >= 800 || head.y < 0 || head.y >= 600) {
+            this.endGame(); // Ndalon lojën nëse gjarpri godet murin
+        }
+        // Kontrollon kolizionin me vetveten
+        for (let i = 1; i < this.body.length; i++) {
+            if (head.x === this.body[i].x && head.y === this.body[i].y) {
+                this.endGame(); // Ndalon lojën nëse gjarpri godet vetveten
+            }
+        }
+    }
+
+    // Funksioni që përfundon lojën
+    endGame() {
+        console.log("Loja ka mbaruar");
+        this.app.stop(); // Ndalon animacionin
+        alert("Loja ka mbaruar"); // Shfaq një mesazh që njofton për fundin
+    }
+
+    // Funksioni për të ndryshuar drejtimin e gjarprit
+    changeDirection(key) {
+        if (key === 'ArrowUp' && this.direction !== "DOWN") this.direction = "UP";
+        if (key === 'ArrowDown' && this.direction !== "UP") this.direction = "DOWN";
+        if (key === 'ArrowLeft' && this.direction !== "RIGHT") this.direction = "LEFT";
+        if (key === 'ArrowRight' && this.direction !== "LEFT") this.direction = "RIGHT";
+    }
+
+    // Funksioni për të vizualizuar gjarprin
+    draw() {
+        this.app.stage.removeChildren(); // Pastroje canvas-in
+        this.body.forEach((segment) => {
+            let block = new PIXI.Graphics();
+            block.beginFill(0x00ff00);
+            block.drawRect(segment.x, segment.y, 10, 10);
+            block.endFill();
+            this.app.stage.addChild(block);
+        });
+    }
+}
+
+
+class Food {
+    constructor(app) {
+        this.app = app;
+        this.randomizePosition(); // Vendos pozita të rastësishme për ushqimin
+    }
+
+    // Vendos pozita të rastësishme për ushqimin
+    randomizePosition() {
+        this.x = Math.floor(Math.random() * (800 / 10)) * 10;
+        this.y = Math.floor(Math.random() * (600 / 10)) * 10;
+    }
+
+    // Vizualizimi i ushqimit
+    draw() {
+        let foodBlock = new PIXI.Graphics();
+        foodBlock.beginFill(0xff0000);
+        foodBlock.drawRect(this.x, this.y, 10, 10);
+        foodBlock.endFill();
+        this.app.stage.addChild(foodBlock);
+    }
+}
+
+
+class Game {
+    constructor() {
+        this.app = new PIXI.Application({
+            width: 800,
+            height: 600,
+            backgroundColor: 0xAAAAAA
+        });
+        document.body.appendChild(this.app.view); // Vendos canvas-in në HTML
+
+        // Krijimi i objekteve Snake dhe Food
+        this.snake = new Snake(this.app);
+        this.food = new Food(this.app);
+        this.moveCounter = 0;
+
+        // Ticker për të përditësuar lojën në çdo cikël
+        this.app.ticker.add(() => {
+            if (!this.snake.gameOver) {
+                this.update();
+            }
+        });
+
+        this.setupControls();
+    }
+
+    // Funksioni që përditëson lojën
+    update() {
+        this.snake.move(this.moveCounter);
+        this.snake.checkFoodCollision(this.food);
+        this.snake.checkCollisionWall();
+        this.snake.draw();
+        this.food.draw();
+        this.moveCounter++;
+    }
+
+    // Setup-i i kontrollave të tastierës
+    setupControls() {
+        window.addEventListener('keydown', (event) => {
+            this.snake.changeDirection(event.key);
+        });
+    }
+}
+
+// Krijimi i lojës
+let game = new Game();
+
+
+</script>
+</body>
+</html>
